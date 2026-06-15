@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Bug Fixes
 
+* **proxy:** fix token-mode `/v1/chat/completions` producing zero compression (`tokens_saved=0`, `transforms_applied=[]`) on tool-light/prose conversations while `/v1/messages` on the same proxy compressed ([#987](https://github.com/chopratejas/headroom/issues/987)). The OpenAI handler overwrote the session prefix-tracker frozen count with `compute_frozen_count(messages)` directly; that heuristic returns `len(messages) - 1` when every leading message is "stable", freezing the entire live zone. Now clamped with `min(prefix_tracker, compute_frozen_count)`, mirroring the Anthropic handler so the heuristic can only lower the boundary, never extend past the provider-confirmed cached prefix.
 * **ccr:** make retrieval store TTL configurable with `HEADROOM_CCR_TTL_SECONDS`, expose the effective TTL in `/v1/retrieve/stats`, and distinguish expired retrievals from missing hashes.
 * **proxy:** add native Bedrock `/model/{id}/converse-stream` route and forward it through the existing streaming EventStream/SSE pipeline.
 
