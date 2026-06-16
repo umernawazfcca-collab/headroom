@@ -2947,6 +2947,10 @@ def claude(
             env["ANTHROPIC_FOUNDRY_BASE_URL"] = proxy_url
         else:
             env["ANTHROPIC_BASE_URL"] = proxy_url
+        if not no_rtk:
+            from headroom.rtk import RTK_BIN_DIR
+
+            env["PATH"] = f"{RTK_BIN_DIR}{os.pathsep}{env['PATH']}"
 
         # Per-project savings attribution: tag every request with the launch
         # directory's name via X-Headroom-Project (user override wins).
